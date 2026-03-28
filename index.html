@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>心声 — 无障碍吐槽平台</title>
+    <style>
+        /* ========== 基础重置与变量 ========== */
+        :root {
+            --primary: #E07A5F;
+            --primary-light: #F2CC8F;
+            --primary-dark: #C45B3E;
+            --accent: #3D405B;
+            --accent-light: #81B29A;
+            --bg: #FFF8F0;
+            --bg-card: #FFFFFF;
+            --text: #2D2D2D;
+            --text-light: #6B6B6B;
+            --radius: 16px;
+            --shadow: 0 4px 24px rgba(0,0,0,0.08);
+            --shadow-hover: 0 8px 32px rgba(0,0,0,0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* ========== 导航栏 ========== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 248, 240, 0.92);
+            backdrop-filter: blur(12px);
+            z-index: 100;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            font-size: 1.6rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* ========== Hero 区域 ========== */
+        .hero {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 140px 24px 80px;
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--accent);
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.3;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 36px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.25s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(224, 122, 95, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        /* ========== 统计数字 ========== */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 4px;
+        }
+
+        /* ========== 项目介绍 ========== */
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+
+        /* ========== 特色功能卡片 ========== */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* ========== 吐槽墙 ========== */
+        .complaint-wall {
+            background: linear-gradient(135deg, var(--accent) 0%, #52557a 100%);
+            border-radius: 24px;
+            padding: 48px;
+            margin-top: 32px;
+        }
+
+        .complaint-wall .section-title,
+        .complaint-wall .section-subtitle {
+            color: #fff;
+        }
+
+        .complaint-wall .section-subtitle {
+            opacity: 0.8;
+        }
+
+        .complaints-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .complaint-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .complaint-card:hover {
+            background: rgba(255, 255, 255, 0.18);
+            transform: translateY(-2px);
+        }
+
+        .complaint-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .complaint-app {
+            background: var(--primary);
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .complaint-severity {
+            font-size: 0.8rem;
+            color: var(--primary-light);
+            font-weight: 500;
+        }
+
+        .complaint-text {
+            color: #fff;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .complaint-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .complaint-user {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85rem;
+        }
+
+        .complaint-votes {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary-light);
+            font-size: 0.9rem;
+            cursor: pointer;
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.2);
+            background: transparent;
+            transition: all 0.2s;
+        }
+
+        .complaint-votes:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .complaint-votes.voted {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+
+        /* ========== 提交表单 ========== */
+        .form-section {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 48px;
+            box-shadow: var(--shadow);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #E8E0D8;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: var(--bg);
+            color: var(--text);
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .severity-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .severity-option {
+            flex: 1;
+            min-width: 100px;
+            padding: 12px;
+            border: 2px solid #E8E0D8;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--bg);
+        }
+
+        .severity-option:hover {
+            border-color: var(--primary);
+        }
+
+        .severity-option.selected {
+            border-color: var(--primary);
+            background: rgba(224, 122, 95, 0.1);
+        }
+
+        .severity-option input {
+            display: none;
+        }
+
+        .severity-emoji {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .severity-label {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(224, 122, 95, 0.35);
+        }
+
+        /* Toast 提示 */
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--accent);
+            color: #fff;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 500;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 200;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ========== 关于我们 ========== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 12px;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+
+        .about-values {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .value-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: var(--bg-card);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .value-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .value-item h4 {
+            color: var(--accent);
+            font-size: 1rem;
+            margin-bottom: 4px;
+        }
+
+        .value-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ========== 页脚 ========== */
+        footer {
+            background: var(--accent);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 40px 24px;
+            margin-top: 80px;
+        }
+
+        footer .logo {
+            color: #fff;
+            justify-content: center;
+            margin-bottom: 12px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        /* ========== 无障碍：聚焦样式 ========== */
+        *:focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 3px;
+        }
+
+        /* 跳转链接（屏幕阅读器） */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 16px;
+            background: var(--primary);
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 8px;
+            z-index: 999;
+            font-weight: 600;
+        }
+
+        .skip-link:focus {
+            top: 16px;
+        }
+
+        /* ========== 响应式 ========== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .stats {
+                gap: 30px;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .complaint-wall {
+                padding: 32px 20px;
+            }
+
+            .form-section {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 无障碍：跳转到主内容 -->
+    <a href="#main" class="skip-link">跳转到主要内容</a>
+
+    <!-- 导航栏 -->
+    <nav role="navigation" aria-label="主导航">
+        <div class="nav-inner">
+            <div class="logo">
+                <span class="logo-icon" aria-hidden="true">&#x1F4AC;</span>
+                <span>心声</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#wall">吐槽墙</a></li>
+                <li><a href="#submit">我要吐槽</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <main id="main">
+        <!-- Hero -->
+        <section class="hero" aria-labelledby="hero-title">
+            <span class="hero-badge">&#x1F31F; 青少年 AI 营孵化项目</span>
+            <h1 id="hero-title">让每个人的<span>数字生活</span><br>都没有障碍</h1>
+            <p>我们收集残障人士在使用 App 时遇到的无障碍问题，汇聚真实声音，推动大厂做出改变。</p>
+            <div class="hero-buttons">
+                <a href="#submit" class="btn btn-primary">&#x270D;&#xFE0F; 我要吐槽</a>
+                <a href="#wall" class="btn btn-outline">&#x1F440; 看看大家的吐槽</a>
+            </div>
+
+            <div class="stats" aria-label="平台数据统计">
+                <div class="stat-item">
+                    <div class="stat-number">128</div>
+                    <div class="stat-label">条吐槽</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">36</div>
+                    <div class="stat-label">涉及 App</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">家大厂已关注</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 关于我们 -->
+        <section id="about" class="section" aria-labelledby="about-title">
+            <h2 class="section-title" id="about-title">为什么做这件事？</h2>
+            <p class="section-subtitle">中国有超过 8500 万残障人士，但大多数 App 的无障碍体验仍然令人失望。</p>
+
+            <div class="features">
+                <div class="feature-card" role="article">
+                    <div class="feature-icon" aria-hidden="true">&#x1F399;&#xFE0F;</div>
+                    <h3>收集真实声音</h3>
+                    <p>让视障、听障、肢体障碍等用户直接表达他们在使用 App 时遇到的问题和困扰。</p>
+                </div>
+                <div class="feature-card" role="article">
+                    <div class="feature-icon" aria-hidden="true">&#x1F4CA;</div>
+                    <h3>数据驱动改进</h3>
+                    <p>将分散的吐槽汇聚成结构化数据，形成有说服力的改进报告，推动企业行动。</p>
+                </div>
+                <div class="feature-card" role="article">
+                    <div class="feature-icon" aria-hidden="true">&#x1F91D;</div>
+                    <h3>连接用户与企业</h3>
+                    <p>搭建残障用户与科技公司之间的桥梁，让反馈直接触达产品团队。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 吐槽墙 -->
+        <section id="wall" class="section" aria-labelledby="wall-title">
+            <div class="complaint-wall">
+                <h2 class="section-title" id="wall-title">&#x1F525; 吐槽墙</h2>
+                <p class="section-subtitle">来自真实用户的无障碍体验反馈</p>
+
+                <div class="complaints-grid" role="list">
+                    <!-- 吐槽卡片 1 -->
+                    <div class="complaint-card" role="listitem">
+                        <div class="complaint-header">
+                            <span class="complaint-app">微信</span>
+                            <span class="complaint-severity">&#x1F534; 严重问题</span>
+                        </div>
+                        <p class="complaint-text">朋友圈的图片完全没有替代文字，VoiceOver 只会读出"图片"两个字，完全不知道朋友发了什么。每次刷朋友圈都感觉被隔离在外。</p>
+                        <div class="complaint-footer">
+                            <span class="complaint-user">&#x1F9D1;&#x200D;&#x1F9AF; 小林 · 视障用户</span>
+                            <button class="complaint-votes" onclick="toggleVote(this)" aria-label="点赞，当前 42 票">
+                                <span aria-hidden="true">&#x1F44D;</span> <span class="vote-count">42</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 吐槽卡片 2 -->
+                    <div class="complaint-card" role="listitem">
+                        <div class="complaint-header">
+                            <span class="complaint-app">淘宝</span>
+                            <span class="complaint-severity">&#x1F7E1; 中度问题</span>
+                        </div>
+                        <p class="complaint-text">搜索结果页面的商品价格，屏幕阅读器读出来的顺序完全是乱的，经常把别的商品的价格和名称混在一起，根本没法比价。</p>
+                        <div class="complaint-footer">
+                            <span class="complaint-user">&#x1F9D1;&#x200D;&#x1F9AF; 阿华 · 视障用户</span>
+                            <button class="complaint-votes" onclick="toggleVote(this)" aria-label="点赞，当前 38 票">
+                                <span aria-hidden="true">&#x1F44D;</span> <span class="vote-count">38</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 吐槽卡片 3 -->
+                    <div class="complaint-card" role="listitem">
+                        <div class="complaint-header">
+                            <span class="complaint-app">抖音</span>
+                            <span class="complaint-severity">&#x1F534; 严重问题</span>
+                        </div>
+                        <p class="complaint-text">短视频自动播放时没有任何音频描述，纯视觉内容的视频对我来说就是一段段莫名其妙的背景音乐。希望能加上 AI 自动描述功能。</p>
+                        <div class="complaint-footer">
+                            <span class="complaint-user">&#x1F9D1;&#x200D;&#x1F9AF; 小雨 · 视障用户</span>
+                            <button class="complaint-votes" onclick="toggleVote(this)" aria-label="点赞，当前 65 票">
+                                <span aria-hidden="true">&#x1F44D;</span> <span class="vote-count">65</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 吐槽卡片 4 -->
+                    <div class="complaint-card" role="listitem">
+                        <div class="complaint-header">
+                            <span class="complaint-app">美团</span>
+                            <span class="complaint-severity">&#x1F7E1; 中度问题</span>
+                        </div>
+                        <p class="complaint-text">点外卖选地址的时候，地图组件完全无法用键盘操作，必须要触摸拖动。对我这种手部不便的用户来说太难了，能不能加个搜索定位？</p>
+                        <div class="complaint-footer">
+                            <span class="complaint-user">&#x267F; 大鹏 · 肢体障碍用户</span>
+                            <button class="complaint-votes" onclick="toggleVote(this)" aria-label="点赞，当前 29 票">
+                                <span aria-hidden="true">&#x1F44D;</span> <span class="vote-count">29</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 吐槽卡片 5 -->
+                    <div class="complaint-card" role="listitem">
+                        <div class="complaint-header">
+                            <span class="complaint-app">支付宝</span>
+                            <span class="complaint-severity">&#x1F534; 严重问题</span>
+                        </div>
+                        <p class="complaint-text">人脸识别验证对我来说是噩梦——我是视障用户，根本看不到提示说要把脸对准哪里。每次验证都要请别人帮忙，隐私完全没保障。</p>
+                        <div class="complaint-footer">
+                            <span class="complaint-user">&#x1F9D1;&#x200D;&#x1F9AF; 晓晓 · 视障用户</span>
+                            <button class="complaint-votes" onclick="toggleVote(this)" aria-label="点赞，当前 71 票">
+                                <span aria-hidden="true">&#x1F44D;</span> <span class="vote-count">71</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 吐槽卡片 6 -->
+                    <div class="complaint-card" role="listitem">
+                        <div class="complaint-header">
+                            <span class="complaint-app">哔哩哔哩</span>
+                            <span class="complaint-severity">&#x1F7E1; 中度问题</span>
+                        </div>
+                        <p class="complaint-text">弹幕功能没有文字转语音选项，听障用户看视频时完全不知道大家在讨论什么，感觉错过了一半的乐趣。</p>
+                        <div class="complaint-footer">
+                            <span class="complaint-user">&#x1F9BB; 小可 · 听障用户</span>
+                            <button class="complaint-votes" onclick="toggleVote(this)" aria-label="点赞，当前 33 票">
+                                <span aria-hidden="true">&#x1F44D;</span> <span class="vote-count">33</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 提交吐槽 -->
+        <section id="submit" class="section" aria-labelledby="submit-title">
+            <h2 class="section-title" id="submit-title">说出你的声音</h2>
+            <p class="section-subtitle">你的每一条反馈都可能推动一次改变</p>
+
+            <div class="form-section">
+                <form id="complaint-form" onsubmit="handleSubmit(event)" aria-label="提交吐槽表单">
+                    <div class="form-group">
+                        <label for="app-name">App 名称</label>
+                        <input type="text" id="app-name" placeholder="例如：微信、淘宝、抖音…" required aria-required="true">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="disability-type">障碍类型</label>
+                        <select id="disability-type" required aria-required="true">
+                            <option value="">请选择…</option>
+                            <option value="visual">视觉障碍</option>
+                            <option value="hearing">听觉障碍</option>
+                            <option value="motor">肢体障碍</option>
+                            <option value="cognitive">认知障碍</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>问题严重程度</label>
+                        <div class="severity-options" role="radiogroup" aria-label="选择问题严重程度">
+                            <label class="severity-option" onclick="selectSeverity(this)">
+                                <input type="radio" name="severity" value="mild" required>
+                                <span class="severity-emoji" aria-hidden="true">&#x1F610;</span>
+                                <span class="severity-label">轻微不便</span>
+                            </label>
+                            <label class="severity-option" onclick="selectSeverity(this)">
+                                <input type="radio" name="severity" value="moderate">
+                                <span class="severity-emoji" aria-hidden="true">&#x1F615;</span>
+                                <span class="severity-label">中度困扰</span>
+                            </label>
+                            <label class="severity-option" onclick="selectSeverity(this)">
+                                <input type="radio" name="severity" value="severe">
+                                <span class="severity-emoji" aria-hidden="true">&#x1F621;</span>
+                                <span class="severity-label">严重阻碍</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="complaint-text">详细描述</label>
+                        <textarea id="complaint-text" placeholder="请描述你遇到的无障碍问题，越具体越好。比如：在什么场景下、用什么辅助工具、遇到了什么困难…" required aria-required="true"></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-btn">&#x1F4E8; 提交吐槽</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 关于 -->
+        <section class="section" aria-labelledby="mission-title">
+            <h2 class="section-title" id="mission-title">我们的愿景</h2>
+            <p class="section-subtitle">用科技的力量让世界更包容</p>
+
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>一群关心无障碍的青少年</h3>
+                    <p>我们是一群来自青少年 AI 营的同学，希望用 AI 技术来帮助解决无障碍问题。这个平台是我们的第一步——先听到问题，才能解决问题。</p>
+                    <p>我们相信，每一个人都有平等享受数字生活的权利。当你的声音被听到，改变就会开始。</p>
+                </div>
+                <div class="about-values">
+                    <div class="value-item">
+                        <span class="value-icon" aria-hidden="true">&#x1F3AF;</span>
+                        <div>
+                            <h4>聚焦真实需求</h4>
+                            <p>不做空洞的口号，每一条吐槽都来自真实的使用体验。</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <span class="value-icon" aria-hidden="true">&#x1F4AA;</span>
+                        <div>
+                            <h4>推动实际改变</h4>
+                            <p>整理数据，形成报告，直接提交给各大厂的产品团队。</p>
+                        </div>
+                    </div>
+                    <div class="value-item">
+                        <span class="value-icon" aria-hidden="true">&#x2764;&#xFE0F;</span>
+                        <div>
+                            <h4>温暖地连接</h4>
+                            <p>用尊重和理解搭建用户与企业之间的桥梁。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer role="contentinfo">
+        <div class="logo">
+            <span class="logo-icon" aria-hidden="true">&#x1F4AC;</span>
+            <span>心声</span>
+        </div>
+        <p>&#x00A9; 2026 心声无障碍吐槽平台 · 青少年 AI 营孵化项目</p>
+    </footer>
+
+    <!-- Toast 提示 -->
+    <div class="toast" id="toast" role="alert" aria-live="polite">&#x2705; 感谢你的反馈！你的声音很重要。</div>
+
+    <script>
+        // 点赞切换
+        function toggleVote(btn) {
+            const countEl = btn.querySelector('.vote-count');
+            let count = parseInt(countEl.textContent);
+
+            if (btn.classList.contains('voted')) {
+                btn.classList.remove('voted');
+                count--;
+                btn.setAttribute('aria-label', `点赞，当前 ${count} 票`);
+            } else {
+                btn.classList.add('voted');
+                count++;
+                btn.setAttribute('aria-label', `已点赞，当前 ${count} 票`);
+            }
+
+            countEl.textContent = count;
+        }
+
+        // 严重程度选择
+        function selectSeverity(el) {
+            document.querySelectorAll('.severity-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            el.classList.add('selected');
+        }
+
+        // 表单提交（Demo 模式）
+        function handleSubmit(e) {
+            e.preventDefault();
+            showToast();
+            e.target.reset();
+            document.querySelectorAll('.severity-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+        }
+
+        // Toast 弹出
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
